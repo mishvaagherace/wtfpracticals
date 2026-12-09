@@ -1,0 +1,104 @@
+// Practical 4: DOM manipulation and event handling
+
+// DOM selection methods
+const productGrid = document.getElementById("productGrid");
+const productCount = document.querySelector("#productCount");
+const cartMessage = document.getElementById("cartMessage");
+let cartItems = 0;
+
+// getElementsByClassName() demonstration
+const initialCards = document.getElementsByClassName("product-card");
+console.log("Initial product cards:", initialCards.length);
+
+// getElementsByTagName() demonstration
+const allHeadings = document.getElementsByTagName("h2");
+console.log("Number of section headings:", allHeadings.length);
+
+// querySelectorAll() and click event using event delegation
+productGrid.addEventListener("click", function (event) {
+  if (event.target.classList.contains("addBtn")) {
+    cartItems++;
+    const productName = event.target.dataset.product;
+    cartMessage.textContent = `${productName} added. Cart items: ${cartItems}`;
+  }
+});
+
+// Change webpage content after a click
+document.getElementById("welcomeBtn").addEventListener("click", function () {
+  document.getElementById("welcomeMessage").textContent =
+    "Welcome to ShopEase! Happy shopping.";
+});
+
+// Change CSS styles dynamically
+document.getElementById("themeBtn").addEventListener("click", function () {
+  document.body.classList.toggle("dark");
+});
+
+// Create and append a new HTML element dynamically
+document.getElementById("addProductBtn").addEventListener("click", function () {
+  const card = document.createElement("article");
+  card.className = "product-card";
+  card.innerHTML = `
+    <div class="product-icon" role="img" aria-label="Gift">🎁</div>
+    <h3>Surprise Gift Box</h3>
+    <p>A sample product added with JavaScript.</p>
+    <strong>₹999</strong>
+    <button class="addBtn" data-product="Surprise Gift Box">Add to cart</button>
+  `;
+  productGrid.appendChild(card);
+  productCount.textContent = `${productGrid.children.length} products`;
+});
+
+// keydown and keyup events
+const nameInput = document.getElementById("nameInput");
+const keyFeedback = document.getElementById("keyFeedback");
+nameInput.addEventListener("keydown", function (event) {
+  keyFeedback.textContent = `Key pressed: ${event.key}`;
+});
+nameInput.addEventListener("keyup", function () {
+  keyFeedback.textContent = `Hello, ${nameInput.value || "visitor"}!`;
+});
+
+// mouseover and mouseout events
+const hoverBox = document.getElementById("hoverBox");
+hoverBox.addEventListener("mouseover", function () {
+  hoverBox.style.backgroundColor = "#d1fae5";
+  hoverBox.textContent = "Mouse is over the box!";
+});
+hoverBox.addEventListener("mouseout", function () {
+  hoverBox.style.backgroundColor = "white";
+  hoverBox.textContent = "Move your mouse over this box";
+});
+
+// double-click event
+document.getElementById("doubleClickBtn").addEventListener("dblclick", function () {
+  document.getElementById("eventFeedback").textContent =
+    "Double-click event detected successfully!";
+});
+
+// Add and remove elements dynamically
+document.getElementById("addNoteBtn").addEventListener("click", function () {
+  const input = document.getElementById("itemInput");
+  const note = input.value.trim();
+  if (!note) {
+    alert("Please enter a note first.");
+    return;
+  }
+  const li = document.createElement("li");
+  li.textContent = note + " ";
+  const removeBtn = document.createElement("button");
+  removeBtn.textContent = "Remove";
+  removeBtn.type = "button";
+  removeBtn.addEventListener("click", function () {
+    li.remove();
+  });
+  li.appendChild(removeBtn);
+  document.getElementById("noteList").appendChild(li);
+  input.value = "";
+});
+
+// change event example: update feedback when input changes
+document.getElementById("itemInput").addEventListener("change", function () {
+  document.getElementById("eventFeedback").textContent =
+    "The note input value was changed.";
+});
