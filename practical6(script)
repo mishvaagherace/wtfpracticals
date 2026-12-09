@@ -1,0 +1,113 @@
+// Practical 6: Timers, callbacks, Fetch API and browser storage
+
+const offerText = document.getElementById("offerText");
+const statusText = document.getElementById("status");
+const packageGrid = document.getElementById("packageGrid");
+
+// 1. setTimeout(): show a promotional message after a delay
+setTimeout(function () {
+  offerText.textContent = "Book early and save 10% on selected packages!";
+}, 1200);
+
+// 2. setInterval(): rotate promotional messages
+const offers = [
+  "Book early and save 10%!",
+  "Weekend escapes are waiting for you!",
+  "Plan your next trip with WanderGo!"
+];
+let offerIndex = 0;
+setInterval(function () {
+  offerIndex = (offerIndex + 1) % offers.length;
+  offerText.textContent = offers[offerIndex];
+}, 6000);
+
+// 3. Callback function: run a task after a simulated asynchronous delay
+function runWithCallback(callback) {
+  setTimeout(function () {
+    callback("Callback completed: your travel search is ready.");
+  }, 700);
+}
+runWithCallback(function (message) {
+  console.log(message);
+});
+
+// 4. Fetch API: retrieve data from local JSON file and display dynamically
+async function loadPackages() {
+  statusText.textContent = "Loading travel packages...";
+  packageGrid.innerHTML = "";
+  try {
+    const response = await fetch("packages.json");
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
+    const packages = await response.json();
+    displayPackages(packages);
+    statusText.textContent = `Showing ${packages.length} travel packages.`;
+  } catch (error) {
+    statusText.textContent =
+      "Unable to load packages. Please run this project using Live Server or another local web server, then refresh.";
+    console.error("Fetch error:", error);
+  }
+}
+
+function displayPackages(packages) {
+  packages.forEach(function (travelPackage) {
+    const card = document.createElement("article");
+    card.className = "package-card";
+    card.innerHTML = `
+      <div class="package-art" aria-hidden="true">${travelPackage.emoji}</div>
+      <div class="package-content">
+        <h3>${travelPackage.name}</h3>
+        <p>${travelPackage.location} · ${travelPackage.duration}</p>
+        <p>${travelPackage.description}</p>
+        <div class="price">₹${travelPackage.price.toLocaleString("en-IN")} / person</div>
+      </div>
+    `;
+    packageGrid.appendChild(card);
+  });
+}
+
+document.getElementById("reloadBtn").addEventListener("click", loadPackages);
+
+// 5. Local Storage: persist destination and theme after browser restart
+const destinationSelect = document.getElementById("destinationSelect");
+const themeSelect = document.getElementById("themeSelect");
+const savedDestination = document.getElementById("savedDestination");
+
+const storedDestination = localStorage.getItem("wanderGoDestination");
+if (storedDestination) {
+  destinationSelect.value = storedDestination;
+  savedDestination.textContent = `Saved destination: ${storedDestination}`;
+}
+
+const storedTheme = localStorage.getItem("wanderGoTheme");
+if (storedTheme === "dark") {
+  document.body.classList.add("dark");
+  themeSelect.value = "dark";
+}
+
+document.getElementById("saveDestination").addEventListener("click", function () {
+  const destination = destinationSelect.value;
+  if (!destination) {
+    savedDestination.textContent = "Please choose a destination first.";
+    return;
+  }
+  localStorage.setItem("wanderGoDestination", destination);
+  savedDestination.textContent = `Your preferred destination, ${destination}, has been saved.`;
+});
+
+document.getElementById("saveTheme").addEventListener("click", function () {
+  const theme = themeSelect.value;
+  localStorage.setItem("wanderGoTheme", theme);
+  document.body.classList.toggle("dark", theme === "dark");
+});
+
+// 6. Session Storage: store a visit count for the current tab session
+let visitCount = Number(sessionStorage.getItem("wanderGoVisitCount") || 0);
+visitCount++;
+sessionStorage.setItem("wanderGoVisitCount", String(visitCount));
+document.getElementById("sessionInfo").textContent =
+  `This page has been opened ${visitCount} time(s) in this browser tab session.`;
+
+// Initial Fetch request
+loadPackages();
