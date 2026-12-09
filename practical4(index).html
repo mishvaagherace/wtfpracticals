@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopEase interactive online store demonstrating DOM manipulation and events.">
+  <title>ShopEase | Interactive Store</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>ShopEase</h1>
+    <nav aria-label="Main navigation">
+      <a href="#products">Products</a>
+      <a href="#activity">Try Events</a>
+      <button id="themeBtn" type="button">Toggle Theme</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">WELCOME TO SHOPEASE</p>
+      <h2>Shopping made simple.</h2>
+      <p>Explore products and try the interactive features built with JavaScript DOM methods.</p>
+      <button id="welcomeBtn" type="button">Show Welcome Message</button>
+      <p id="welcomeMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <section id="products" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">OUR COLLECTION</p><h2>Featured products</h2></div>
+        <span id="productCount" class="count">3 products</span>
+      </div>
+      <div id="productGrid" class="product-grid">
+        <article class="product-card">
+          <div class="product-icon" role="img" aria-label="Headphones">🎧</div>
+          <h3>Wireless Headphones</h3><p>Clear sound for work and play.</p>
+          <strong>₹1,999</strong><button class="addBtn" data-product="Wireless Headphones">Add to cart</button>
+        </article>
+        <article class="product-card">
+          <div class="product-icon" role="img" aria-label="Watch">⌚</div>
+          <h3>Smart Watch</h3><p>Keep track of your day.</p>
+          <strong>₹2,499</strong><button class="addBtn" data-product="Smart Watch">Add to cart</button>
+        </article>
+        <article class="product-card">
+          <div class="product-icon" role="img" aria-label="Backpack">🎒</div>
+          <h3>Everyday Backpack</h3><p>Room for everything you need.</p>
+          <strong>₹1,299</strong><button class="addBtn" data-product="Everyday Backpack">Add to cart</button>
+        </article>
+      </div>
+      <p id="cartMessage" class="message" aria-live="polite">Your cart is empty.</p>
+      <button id="addProductBtn" class="secondary-btn" type="button">Add sample product dynamically</button>
+    </section>
+
+    <section id="activity" class="section activity-panel">
+      <p class="eyebrow">EVENT PLAYGROUND</p><h2>Try keyboard and mouse events</h2>
+      <label for="nameInput">Type your name:</label>
+      <input id="nameInput" type="text" placeholder="Enter your name">
+      <p id="keyFeedback" class="message" aria-live="polite">Your typing will appear here.</p>
+      <div id="hoverBox" tabindex="0" class="hover-box">Move your mouse over this box</div>
+      <button id="doubleClickBtn" type="button">Double-click me</button>
+      <p id="eventFeedback" class="message" aria-live="polite"></p>
+      <div class="todo-row">
+        <label for="itemInput">Quick note:</label>
+        <input id="itemInput" type="text" placeholder="Write a note">
+        <button id="addNoteBtn" type="button">Add note</button>
+      </div>
+      <ul id="noteList"></ul>
+    </section>
+  </main>
+
+  <footer><p>© 2026 ShopEase Online Store | Practical 4 – DOM & Events</p></footer>
+</body>
+</html>
