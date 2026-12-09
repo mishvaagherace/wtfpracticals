@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WanderGo travel portal demonstrating asynchronous JavaScript.">
+  <title>WanderGo Travels</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#">WanderGo<span>.</span></a>
+    <nav><a href="#packages">Packages</a><a href="#preferences">Preferences</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">YOUR NEXT ADVENTURE STARTS HERE</p>
+      <h1>Find a place<br>worth remembering.</h1>
+      <p>Discover hand-picked destinations and travel packages.</p>
+      <div class="offer" aria-live="polite">Special offer: <strong id="offerText">Loading today's offer...</strong></div>
+    </section>
+
+    <section id="packages" class="section">
+      <div class="heading-row">
+        <div><p class="eyebrow">EXPLORE</p><h2>Popular destinations</h2></div>
+        <button id="reloadBtn" type="button">Refresh packages</button>
+      </div>
+      <p id="status" role="status">Loading travel packages...</p>
+      <div id="packageGrid" class="package-grid"></div>
+    </section>
+
+    <section id="preferences" class="section preferences">
+      <p class="eyebrow">YOUR EXPERIENCE</p><h2>Save your preferences</h2>
+      <div class="preference-row">
+        <label for="destinationSelect">Preferred destination</label>
+        <select id="destinationSelect">
+          <option value="">Choose a destination</option>
+          <option value="Goa">Goa</option>
+          <option value="Manali">Manali</option>
+          <option value="Jaipur">Jaipur</option>
+          <option value="Udaipur">Udaipur</option>
+        </select>
+        <button id="saveDestination" type="button">Save preference</button>
+      </div>
+      <p id="savedDestination" aria-live="polite"></p>
+      <div class="preference-row">
+        <label for="themeSelect">Theme</label>
+        <select id="themeSelect"><option value="light">Light</option><option value="dark">Dark</option></select>
+        <button id="saveTheme" type="button">Save theme</button>
+      </div>
+      <p id="sessionInfo" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer><p>© 2026 WanderGo Travels | Practical 6 – Asynchronous JavaScript</p></footer>
+</body>
+</html>
