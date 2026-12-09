@@ -1,0 +1,37 @@
+* { box-sizing:border-box; }
+:root { font-family:Arial,sans-serif; color:#172033; background:#f7f8fc; }
+body { margin:0; line-height:1.6; }
+.header { display:flex; justify-content:space-between; align-items:center; padding:18px 8%; background:white; }
+.brand { font-size:1.5rem; font-weight:800; color:#172033; text-decoration:none; }
+.brand span { color:#0d9488; }
+nav { display:flex; gap:22px; }
+nav a { color:#475569; text-decoration:none; }
+.hero { padding:75px 8%; color:white; background:linear-gradient(110deg,#0f766e,#164e63); }
+.eyebrow { color:#0d9488; letter-spacing:2px; font-size:.75rem; font-weight:bold; }
+.hero .eyebrow { color:#99f6e4; }
+.hero h1 { margin:8px 0; font-size:clamp(2.5rem,6vw,4.5rem); line-height:1.05; }
+.hero p { max-width:540px; }
+.offer { display:inline-block; margin-top:20px; padding:12px 16px; border-radius:9px; background:#ffffff20; }
+.section { padding:45px 8%; }
+.heading-row { display:flex; justify-content:space-between; align-items:end; gap:15px; }
+h2 { margin:0 0 18px; }
+button { padding:11px 16px; color:white; background:#0f766e; border:0; border-radius:8px; cursor:pointer; font-weight:bold; }
+button:hover { background:#115e59; }
+.package-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+.package-card { background:white; border-radius:14px; overflow:hidden; box-shadow:0 6px 22px #0f172a12; }
+.package-art { display:grid; place-items:center; height:135px; font-size:3.5rem; background:#ccfbf1; }
+.package-content { padding:18px; }
+.package-content h3 { margin:0 0 5px; }
+.package-content p { color:#64748b; }
+.price { font-weight:bold; color:#0f766e; }
+.preferences { background:#e9f5f3; }
+.preference-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:15px 0; }
+select { padding:10px; border:1px solid #cbd5e1; border-radius:8px; min-width:190px; }
+#status { color:#0f766e; font-weight:bold; }
+footer { padding:20px 8%; text-align:center; color:white; background:#172033; }
+body.dark { background:#0f172a; color:#e2e8f0; }
+body.dark .header, body.dark .package-card { background:#1e293b; color:#e2e8f0; }
+body.dark nav a, body.dark .brand { color:#e2e8f0; }
+body.dark .preferences { background:#1e293b; }
+body.dark .package-content p { color:#cbd5e1; }
+@media(max-width:600px) { .header { align-items:flex-start; flex-direction:column; gap:8px; } .hero { padding:55px 8%; } .heading-row { align-items:flex-start; flex-direction:column; } }
